@@ -90,7 +90,7 @@ export function Settings() {
           <label className="mb-6 flex cursor-pointer items-center justify-between rounded-md border border-line bg-surface p-3">
             <span>
               <span className="block text-[12.5px] font-bold">Hide the browser window while posting</span>
-              <span className="block text-[11.5px] text-muted">The window is moved off-screen (headless mode is blocked by Pixiv). Uncheck to see what happens when a post fails.</span>
+              <span className="block text-[11.5px] text-muted">The window is moved off-screen (headless mode is blocked by Pixiv; not possible on Linux Wayland). Uncheck to see what happens when a post fails.</span>
             </span>
             <input type="checkbox" checked={settings.hideBrowser === '1'} onChange={(e) => save('hideBrowser', e.target.checked ? '1' : '0')} className="h-4 w-4 accent-accent" />
           </label>
@@ -110,6 +110,13 @@ export function Settings() {
           <div className="mt-3 mb-6 grid grid-cols-2 gap-2">
             <Toggle k="deviantart.aiGenerated" label="Created using AI tools" sub="Required by DeviantArt for AI images." />
             <Toggle k="deviantart.noai" label="Forbid AI dataset use (noai)" sub="Asks third parties not to use the image to train AI." />
+            <Toggle k="deviantart.watermark" label="DeviantArt's own watermark" sub="DeviantArt stamps your username on a resized display copy (size below). Separate from VEXO's watermark in Output." />
+            <Select
+              label="Display size (with watermark)"
+              value={settings['deviantart.displayResolution'] ?? '3'}
+              onChange={(v) => save('deviantart.displayResolution', v)}
+              options={[['1', '400 px'], ['2', '600 px'], ['3', '800 px'], ['4', '900 px'], ['5', '1024 px'], ['6', '1280 px'], ['7', '1600 px'], ['8', '1920 px']]}
+            />
           </div>
 
           <h2 className="text-[13px] font-extrabold">Auto-tag</h2>

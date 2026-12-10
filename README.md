@@ -24,7 +24,7 @@
 | macOS | double-click `Start.command` (first time: right-click → Open) | Edge, else Chrome, else Chromium |
 | Linux | `./start.sh` | Edge, else Chrome, else Chromium |
 
-When neither Edge nor Chrome is installed, VEXO downloads Playwright's Chromium once (~150 MB). On a minimal Linux install, Chromium may also need `sudo npx playwright install-deps chromium`. Logins are kept per browser.
+Linux: get Node from your package manager, [NodeSource](https://github.com/nodesource/distributions) or `nvm`. Installing Google Chrome or Microsoft Edge is recommended (sites like Pixiv trust them more); otherwise VEXO downloads Playwright's Chromium once (~150 MB), and a minimal install may also need `sudo npx playwright install-deps chromium`. Force a browser with `VEXO_BROWSER=chrome ./start.sh` (`msedge`, `chrome` or `chromium`); logins are kept per browser. Another port: `PORT=3300 ./start.sh`.
 
 New here? Read the **[quick start](docs/quick-start.md)**.
 
@@ -35,8 +35,8 @@ New here? Read the **[quick start](docs/quick-start.md)**.
 ## Run
 | Action | How |
 |---|---|
-| Start | double-click `Start.bat` → opens http://127.0.0.1:3210 |
-| Stop | close the black window |
+| Start | double-click `Start.bat` (Windows) or `./start.sh` (Linux/macOS) → opens http://127.0.0.1:3210 |
+| Stop | close the black window (Windows) or Ctrl+C in the terminal |
 | Dev (hot reload) | `npm run dev` → http://localhost:5173 |
 
 ## Shortcuts
@@ -71,7 +71,7 @@ DeviantArt bans sexual or suggestive art of characters who are **minors in canon
 - **Inspector → Tag sets**: one click adds the set to all selected images; when they all have it (red chip), a click removes it. Dashed chip = only some images have it.
 
 ## Publish
-1. **Platforms** → *Log in* (Pixiv, DeviantArt, Civitai, X, SubscribeStar): an Edge window opens, log in, it closes by itself.
+1. **Platforms** → *Log in* (Pixiv, DeviantArt, Civitai, X, SubscribeStar): a browser window (Edge/Chrome) opens, log in, it closes by itself.
 2. **Library** → select → *Publish* → platform, 1 multi-image post or 1 post per image, now or scheduled, visibility.
 3. **Queue**: posts go out one by one, spaced by the delay set in Settings (10 min by default).
 4. **History**: link to each post, log on failure, *Retry*.
@@ -86,7 +86,7 @@ DeviantArt: pick the gallery folder (or Scraps) in the Publish dialog; up to 10 
 
 The age warning (🔺) also blocks R-18 posts of flagged characters on Civitai, X and SubscribeStar until you tick "I understand the risk".
 
-An Edge window opens while posting (Pixiv blocks invisible mode); you can move it off-screen in Settings.
+A browser window opens while posting (Pixiv blocks invisible mode); you can move it off-screen in Settings. On Linux under Wayland, windows can't be placed off-screen, so it stays visible (minimise it or put it on another workspace).
 
 ## Output: resolution & watermark
 **Settings → Output.** A *Default* tab plus one tab per site ("Same as default" or "Custom").
@@ -96,7 +96,7 @@ An Edge window opens while posting (Pixiv blocks invisible mode); you can move i
 - The Publish dialog shows what each site will get, e.g. `1280 px · JPEG 90 · watermark bottom-right`.
 
 ## Data
-Everything lives in `data/` (SQLite DB, originals, thumbnails, Edge profile). Delete the folder = start from scratch. Only `data/originals` and `data/thumbs` are served over HTTP.
+Everything lives in `data/` (SQLite DB, originals, thumbnails, browser profile). Delete the folder = start from scratch. Only `data/originals` and `data/thumbs` are served over HTTP.
 
 See `SPEC.md` for decisions and steps.
 

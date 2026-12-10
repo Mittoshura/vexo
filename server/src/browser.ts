@@ -28,8 +28,9 @@ let ctxHidden = false;
 let chain: Promise<unknown> = Promise.resolve();
 
 /**
- * Always windowed: Pixiv (Cloudflare) blocks headless Edge ("Just a moment…").
+ * Always windowed: Pixiv (Cloudflare) blocks headless browsers ("Just a moment…").
  * `hidden` moves the window off-screen instead of truly hiding it.
+ * (Wayland ignores window positions: there the window stays visible.)
  */
 async function open(hidden: boolean): Promise<BrowserContext> {
   if (ctx && ctxHidden === hidden) return ctx;

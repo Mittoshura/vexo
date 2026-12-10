@@ -8,12 +8,14 @@ export const DEFAULTS: Record<string, string> = {
   'delay.civitai': '300',
   'delay.x': '900',
   'delay.subscribestar': '600',
-  hideBrowser: '0', // 1 = Edge window off-screen while sending
+  hideBrowser: '0', // 1 = browser window off-screen while sending
   'pixiv.aiType': 'aiGenerated',
   'pixiv.restrict': 'public',
   'pixiv.allowTagEdit': '1',
   'deviantart.aiGenerated': '1', // "Created using AI tools"
   'deviantart.noai': '1', // forbid use in AI datasets
+  'deviantart.watermark': '0', // DeviantArt's own watermark on the displayed image
+  'deviantart.displayResolution': '3', // display size when watermarked: 1=400px … 8=1920px (DeviantArt's own scale)
 };
 
 export function getSetting(key: string): string {

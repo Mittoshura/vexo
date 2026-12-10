@@ -35,7 +35,7 @@ export function Platforms() {
                         <span className="text-faint">coming soon</span>
                       ) : a.loginInProgress ? (
                         <span className="flex items-center gap-1 text-warn">
-                          <Loader2 size={11} className="animate-spin" /> logging in…
+                          <Loader2 size={11} className="animate-spin" /> logging in via the browser…
                         </span>
                       ) : a.connected ? (
                         <span className="flex items-center gap-1 text-ok">
