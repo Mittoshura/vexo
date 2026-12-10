@@ -4,9 +4,9 @@
 
 1. Install Node.js 22 LTS or newer from https://nodejs.org (keep the default options).
 2. Unzip VEXO anywhere, for example `C:\VEXO`.
-3. Double-click `Start.bat`. The first launch installs what it needs (a minute or two), then VEXO opens in your browser at http://127.0.0.1:3210.
+3. Start it: **Windows** double-click `Start.bat` · **macOS** double-click `Start.command` (the first time, right-click → Open) · **Linux** run `./start.sh`. The first launch installs what it needs (a minute or two), then VEXO opens in your browser at http://127.0.0.1:3210.
 
-Keep the black window open while you use VEXO. Close it to stop VEXO.
+Keep the terminal window open while you use VEXO. Close it to stop VEXO.
 
 ## 2. Connect your sites
 
@@ -36,7 +36,11 @@ A red triangle means the character is a minor in canon or is mostly drawn young.
 
 Open **Presets** → **New preset**, give it a name and some tags. In the Library, the preset appears under **Tag sets**: one click adds its tags to every selected image, another click removes them.
 
-## 6. Publish
+## 6. Watermark and resolution (optional)
+
+Open **Settings → Output**. On the **Default** tab, pick a max size and format, turn on **Watermark**, type your name (or upload a PNG logo) and click a position on the 3×3 grid. The preview shows the result on your latest image. To do something different on one site (for example no watermark on Civitai), open its tab and choose **Custom**.
+
+## 7. Publish
 
 1. Select images and click **Publish**.
 2. Pick the site, then **1 multi-image post** or **1 post per image**.
@@ -47,6 +51,6 @@ Posts go out one at a time from the **Queue** page. Each site has its own delay 
 
 ## Good to know
 
-- An Edge window appears while VEXO posts. In **Settings** you can move it off-screen. It can't be fully hidden, because Pixiv blocks invisible browsers.
+- A browser window (Edge, Chrome or Chromium) appears while VEXO posts. In **Settings** you can move it off-screen. It can't be fully hidden, because Pixiv blocks invisible browsers.
 - Everything is stored in the `data` folder next to `Start.bat`. Delete that folder to start from scratch.
 - To update VEXO, replace every file except the `data` folder.

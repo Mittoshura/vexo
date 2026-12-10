@@ -6,6 +6,7 @@ import { PLATFORMS, SPEC, resolve, problems, type PlatformId } from '@shared/pla
 import { detect, type Character } from '@shared/autotag';
 import { ageRisk } from '@shared/age';
 import { RiskBadge } from './RiskBadge';
+import { describeOutput, effectiveOutput } from '@shared/output';
 
 export function PublishDialog() {
   const open = useStore((s) => s.publishOpen);
@@ -247,6 +248,22 @@ export function PublishDialog() {
             <Choice active={when === 'later'} onClick={() => setWhen('later')} icon={<Clock size={14} />} title="Schedule" sub="from a set time" />
           </div>
           {when === 'later' && <input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="field mb-4 font-mono text-[12.5px]" />}
+
+          {/* output (Settings → Output) */}
+          <div className="mb-4 flex items-center justify-between gap-2 rounded-sm border border-line bg-surface-2 px-3 py-2 text-[12px]">
+            <span className="text-muted">
+              Output: <span className="font-mono text-text">{describeOutput(effectiveOutput(settings, platform))}</span>
+            </span>
+            <button
+              onClick={() => {
+                setOpen(false);
+                setPage('settings');
+              }}
+              className="shrink-0 font-bold text-accent hover:underline"
+            >
+              Change
+            </button>
+          </div>
 
           {/* pixiv options */}
           {platform === 'pixiv' && (

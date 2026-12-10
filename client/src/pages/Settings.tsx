@@ -3,6 +3,7 @@ import { ArrowRight, Plus, X } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { PLATFORMS, SPEC } from '@shared/platforms';
 import type { PlatformId } from '@/lib/types';
+import { OutputSettings } from '@/components/OutputSettings';
 
 function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
   return (
@@ -88,11 +89,15 @@ export function Settings() {
 
           <label className="mb-6 flex cursor-pointer items-center justify-between rounded-md border border-line bg-surface p-3">
             <span>
-              <span className="block text-[12.5px] font-bold">Hide the Edge window while posting</span>
+              <span className="block text-[12.5px] font-bold">Hide the browser window while posting</span>
               <span className="block text-[11.5px] text-muted">The window is moved off-screen (headless mode is blocked by Pixiv). Uncheck to see what happens when a post fails.</span>
             </span>
             <input type="checkbox" checked={settings.hideBrowser === '1'} onChange={(e) => save('hideBrowser', e.target.checked ? '1' : '0')} className="h-4 w-4 accent-accent" />
           </label>
+
+          <h2 className="text-[13px] font-extrabold">Output — resolution &amp; watermark</h2>
+          <p className="mt-1 mb-3 text-[12.5px] leading-relaxed text-muted">Set a default, then give a site its own settings if needed (e.g. watermark on X and Pixiv, none on Civitai).</p>
+          <OutputSettings />
 
           <h2 className="text-[13px] font-extrabold">Pixiv — defaults</h2>
           <div className="mt-3 mb-6 grid grid-cols-3 gap-2">

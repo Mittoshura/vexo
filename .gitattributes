@@ -8,3 +8,4 @@ scripts/shots-demo.mjs export-ignore
 scripts/make-cover.mjs export-ignore
 scripts/make-plain.mjs export-ignore
 scripts/probe-young.mjs export-ignore
+*.command eol=lf

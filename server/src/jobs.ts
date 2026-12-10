@@ -9,6 +9,7 @@ import { ADAPTERS, isImplemented } from './platforms/index.js';
 import { isConnected } from './accounts.js';
 import { withBrowser, close as closeBrowser } from './browser.js';
 import { allSettings, getSetting, setSetting } from './settings.js';
+import { prepareFiles } from './output.js';
 
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
 
@@ -106,25 +107,28 @@ async function runJob(j: JobRow) {
               : '';
     push(`${rows.length} image(s) → ${SPEC[j.platform].name} · ${meta.nsfw ? (j.platform === 'deviantart' ? 'Mature' : 'R-18') : 'SFW'}${detail ? ` · ${detail}` : ''}`);
 
-    const result = await withBrowser(getSetting('hideBrowser') === '1', (ctx) =>
-      adapter.post(
-        ctx,
-        {
-          meta,
-          nsfw: meta.nsfw,
-          files: rows.map((r) => ({
-            path: path.join(ORIGINALS_DIR, `${r.id}.${r.ext}`),
-            name: `${r.id}.${r.ext}`,
-            mime: MIME[r.ext] ?? 'application/octet-stream',
-            width: r.width,
-            height: r.height,
-            gen: r.comfy ? JSON.parse(r.comfy) : null,
-          })),
-          options,
-        },
-        push,
-      ),
+    // Resolution / format / watermark for this platform (originals are never modified).
+    const prepared = await prepareFiles(
+      rows.map((r) => ({
+        path: path.join(ORIGINALS_DIR, `${r.id}.${r.ext}`),
+        name: `${r.id}.${r.ext}`,
+        mime: MIME[r.ext] ?? 'application/octet-stream',
+        width: r.width,
+        height: r.height,
+        gen: r.comfy ? JSON.parse(r.comfy) : null,
+      })),
+      j.platform,
+      j.id,
+      push,
     );
+    let result: Awaited<ReturnType<typeof adapter.post>>;
+    try {
+      result = await withBrowser(getSetting('hideBrowser') === '1', (ctx) =>
+        adapter.post(ctx, { meta, nsfw: meta.nsfw, files: prepared.files, options }, push),
+      );
+    } finally {
+      prepared.cleanup();
+    }
 
     const insPost = db.prepare('INSERT INTO posts (id, job_id, image_id, platform, url, remote_id) VALUES (?, ?, ?, ?, ?, ?)');
     for (const r of rows) insPost.run(crypto.randomUUID(), j.id, r.id, j.platform, result.url, result.remoteId);

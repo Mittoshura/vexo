@@ -9,6 +9,7 @@ import { jobRoutes, startWorker } from './jobs.js';
 import { close as closeBrowser } from './browser.js';
 import { CLIENT_DIST, ORIGINALS_DIR, THUMBS_DIR } from './paths.js';
 import { characterRoutes } from './characters.js';
+import { outputRoutes } from './output.js';
 
 const PROD = process.argv.includes('--prod');
 const PORT = Number(process.env.PORT ?? 3210);
@@ -32,6 +33,7 @@ await app.register(imageRoutes);
 await app.register(accountRoutes);
 await app.register(jobRoutes);
 await app.register(characterRoutes);
+await app.register(outputRoutes);
 startWorker();
 
 for (const sig of ['SIGINT', 'SIGTERM'] as const)

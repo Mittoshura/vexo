@@ -70,12 +70,14 @@ Dark, flat, red accent `#e5383b`. Manrope (UI) + JetBrains Mono (tags, values). 
 2. ✅ Per-platform tabs in the inspector (title/tags/desc override, revert to common), limits + counters, resolved preview (X text, normalised tags), tag rules in Settings (`shared/platforms.ts`)
 3. ✅ Accounts (dedicated Edge window, persistent profile `data/browser-profile`), queue with per-platform delay + scheduling, history, "posted" badges, Pixiv upload via `/ajax/work/create/illustration` called from the session (fields modelled on PostyBirb). ✅ Verified on a real account.
    - The response only holds a `convertKey`: we poll `GET /ajax/work/create/illustration/progress?convertKey=…` (1 s, max 2 min) → `{status: RUNNING|COMPLETE|FAILURE, illustId}` → link `/artworks/<id>`.
-   - Headless Edge is blocked by Cloudflare on Pixiv → always windowed; "hide" = window off-screen.
+   - Headless browsers are blocked by Cloudflare on Pixiv → always windowed; "hide" = window off-screen.
    - `ARTPOST_MOCK=1 npm run start` simulates Pixiv (queue tests without network).
 4. ✅ English UI + character auto-tag (`shared/autotag.ts`, `server/src/characters.ts`, `client/src/pages/Characters.tsx`)
 5. ✅ Pixiv short auto-title, tag presets (page + chips), DeviantArt (`server/src/platforms/deviantart.ts`). **DeviantArt to validate on a real account.**
 6. ✅ DeviantArt age check (AniList + Danbooru, `scripts/e2e-age.mjs`, calibration `scripts/probe-young.mjs`)
 7. ✅ Civitai (civitai.red), X (compose form), SubscribeStar Adult — `scripts/test-adapters.ts`, `scripts/e2e-platforms.mjs`. **All three to validate on real accounts.**
+8. ✅ Output processing (`shared/output.ts`, `server/src/output.ts`, `client/src/components/OutputSettings.tsx`): max long side (0/4096/2048/1920/1280, never upscaled), format original/PNG/JPEG + quality, watermark text or PNG logo (`data/watermark.png`), 9 positions, size % of width, opacity, margin. Settings keys `output.default` and `output.<platform>` (JSON, '' = same as default). Applied in `runJob` before the adapter, on copies in `data/tmp-out/<jobId>/` (deleted after); passthrough when nothing changes. Preview: `POST /api/output/preview`. Tests: `scripts/test-output.ts`, `scripts/e2e-output.mjs`.
+9. ✅ Linux / macOS: `start.sh`, `Start.command`; `browser.ts` tries Edge → Chrome → Playwright Chromium (auto `playwright install chromium`), one profile per browser (`data/browser-profile` for Edge, `browser-profile-<engine>` otherwise), `VEXO_BROWSER` env to force one. Verified on Ubuntu (WSL): install, build, server, watermark fonts, Chromium download. macOS not tested.
 
 ## Security
 - HTTP serves only `data/originals` and `data/thumbs` (never the DB or the logged-in Edge profile).
